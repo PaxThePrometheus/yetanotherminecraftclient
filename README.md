@@ -1,28 +1,60 @@
-# yamc — Yet Another Minecraft Client
+<h1 align="center">yamc — Yet Another Minecraft Client</h1>
 
-A **terminal-only Minecraft Java Edition AFK client**. No GUI, no graphics stack,
-no chunk meshing — just a lightweight headless protocol client wrapped in a
-polished TUI with rounded borders. It idles for hours on a few tens of MB of RAM
-while you keep your slot, your spot in queue, or your farm ticking.
+<p align="center">
+  A <strong>terminal-only Minecraft Java Edition AFK client</strong> — no GUI, no graphics stack,
+  no chunk meshing. Just a lightweight headless protocol client wrapped in a polished TUI
+  with rounded borders, idling for hours on a few tens of MB of RAM.
+</p>
+
+<p align="center">
+  <img alt="Node.js ≥18" src="https://img.shields.io/badge/Node.js-%E2%89%A518-339933?logo=nodedotjs&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black">
+  <a href="https://www.npmjs.com/package/mineflayer"><img alt="mineflayer" src="https://img.shields.io/npm/v/mineflayer?logo=npm&logoColor=white&label=mineflayer&color=CB3837"></a>
+  <a href="https://prismarine.js.org/"><img alt="Powered by PrismarineJS" src="https://img.shields.io/badge/powered%20by-PrismarineJS-8E44AD"></a>
+  <img alt="Minecraft Java Edition" src="https://img.shields.io/badge/Minecraft-Java%20Edition-62B47A">
+  <img alt="Platform: terminal" src="https://img.shields.io/badge/platform-terminal-1f2937?logo=windowsterminal&logoColor=white">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/PaxThePrometheus/yetanotherminecraftclient?color=yellow"></a>
+</p>
 
 ```
-╭──────────────────────────────────────────────────────────────────────────╮
-│ ▘ yamc   ● connected            play.example.net:25565            00:38:39 │
-╰──────────────────────────────────────────────────────────────────────────╯
-╭─ Players 5 ─────────╮╭─ Map  ·  loaded chunks 12 ──────────────────────────╮
-│ ▂▄▆ Notch           ││ ♣♣♣♣‖♣♣♣♣≈≈≈♣♣♣♣░░▒▒♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣  N  │
-│ ▂▄  jeb_            ││ ♣♣♣♣♣♣♣≈≈≈♣♣♣♣♣♣♣♣♣♣♣♣♣☺♣♣♣♣♣♣♣✖♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣  │
-│ ▂▄▆ SteveAFK  (you) ││ ♣♣♣♣♣♣♣♣≈≈≈♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣↑♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣  │
-╰─────────────────────╯│ -42 64 118  N                                       │
-╭─ Chat ──────────────╮╰─────────────────────────────────────────────────────╯
-│ <Notch> hey         │╭─ Telemetry ─────────────────────────────────────────╮
-│ <jeb_> hello there  ││ Health ♥♥♥♥♥♥♥  Pos -42 64 118  Uptime 1h02m05s      │
-│ · Anti-AFK enabled  ││ Food   ◖◖◖◖◖◖    Dim overworld   AFK    ON           │
-╰─────────────────────╯╰─────────────────────────────────────────────────────╯
-╭──────────────────────────────────────────────────────────────────────────╮
-│ › type to chat · /cmd ▸ server · .help ▸ client                            │
-╰──────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ▘ yamc   ● connected                   play.example.net:25565                               02:17:37 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Players 5 ───────────────╮╭─ Map  ·  loaded chunks 12 ──────────────────────────────────────────────╮
+│ ▁▄█ Alex                  ││♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣≈≈≈‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣ N ░│
+│ ▁▄█ Dinnerbone      240ms ││♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣≈≈≈‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░│
+│ ▁▄█ jeb_             91ms ││♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒✖░♣♣♣♣≈≈≈‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░│
+│ ▁▄█ Notch            23ms ││♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣≈≈≈‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░│
+│ ▁▄█ SteveAFK          5ms ││♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣≈≈≈‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░│
+│                           ││♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣↑♣≈≈≈‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░│
+│                           ││♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣≈≈≈‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░│
+│                           ││♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣≈≈≈☺♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░│
+╰───────────────────────────╯│♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣≈≈≈‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░│
+╭─ Chat ────────────────────╮│♣ -43 64 118  N ♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣≈•≈‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░♣♣♣♣♣♣‖‖♣♣▒▒░│
+│ <Notch> hey               │╰─────────────────────────────────────────────────────────────────────────╯
+│ <jeb_> hello there        │╭─ Telemetry ──────────────────╮╭─ Client ─────────────────╮╭─ Move ──────╮
+│ · Anti-AFK enabled        ││ HP ♥♥♥♥♥♥♥♥♥  Food ◖◖◖◖◖◖◖◖  ││ RAM 63M     FPS 4.6      ││      ↑      │
+│                           ││ Pos -43 64 118               ││ Heap 21/34  CPU 1%       ││    ← + →    │
+│                           ││ XP lvl 30     Ping 42ms      ││ Net↓ 2.1K   Net↑ 0.4K    ││      ↓      │
+│                           ││ Dim over      Clock 12:00    ││ PPS 38      Loop 2ms     ││             │
+│                           ││ Plyrs 5       Up 1h02m05s    ││                          ││             │
+│                           ││ AFK ON        Moves 12       ││                          ││ arrows      │
+╰───────────────────────────╯╰──────────────────────────────╯╰──────────────────────────╯╰─step 12─────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ › type to chat · arrows ▸ move · /cmd ▸ server · .help                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
+
+## Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Install &amp; run](#install--run)
+- [In-client controls](#in-client-controls)
+- [Logging &amp; bug reports](#logging--bug-reports)
+- [Version compatibility](#version-compatibility)
+- [How it works](#how-it-works)
+- [Notes &amp; disclaimer](#notes--disclaimer)
 
 ## Features
 
@@ -48,17 +80,19 @@ while you keep your slot, your spot in queue, or your farm ticking.
 - **Manual movement** — arrow keys give a short directional nudge (step a block
   or two) without leaving the chat input.
 - **Anti-AFK** — periodic look / swing / hop to dodge idle kicks (toggleable).
-- **Auto-reconnect** with backoff after a disconnect or kick.
+- **Auto-reconnect** with backoff, plus clean connection teardown so the server
+  never thinks you're still connected after you leave.
+- **Detailed file logging** for painless bug reports (see below).
 - **Light** — one runtime dependency (`mineflayer`); idles at low CPU thanks to
   diff-based rendering and a throttled (~1 Hz) world scan.
 
 ## Requirements
 
-- Node.js 18+ (developed on 22)
-- A terminal that supports truecolor + Unicode (Windows Terminal, iTerm2,
-  most modern Linux terminals)
+- **Node.js 18+** (developed on 22)
+- A terminal that supports **truecolor + Unicode** — Windows Terminal, iTerm2,
+  Kitty, WezTerm, or most modern Linux terminals.
 
-## Install & run
+## Install &amp; run
 
 ```sh
 npm install
@@ -107,7 +141,7 @@ and version are remembered in `~/.yamc/config.json`.
 | `.help` | list commands |
 | `.quit` | exit |
 
-## Logging / bug reports
+## Logging &amp; bug reports
 
 Every run writes a detailed log to:
 
@@ -127,29 +161,6 @@ If you hit a bug, **grab `logs/yamc.log` and send it over.** You can find its
 exact path anytime with the in-client `.log` command, and it's printed when you
 quit. Microsoft emails are masked in the log; in-game names and chat are not, so
 glance before sharing if that matters to you.
-
-## How it works
-
-`mineflayer` (PrismarineJS) handles the Minecraft protocol, Microsoft auth, and
-world/entity/chat state. Everything you see is rendered by a small custom
-terminal engine in [`src/terminal.js`](src/terminal.js) that keeps an in-memory
-cell buffer and emits only the cells that changed each frame — so an idle client
-barely touches the CPU.
-
-| File | Responsibility |
-|------|----------------|
-| [`src/index.js`](src/index.js) | entry point; wires login → app |
-| [`src/login.js`](src/login.js) | rounded-border login wizard |
-| [`src/app.js`](src/app.js) | layout, panels, bot wiring, anti-AFK |
-| [`src/map.js`](src/map.js) | top-down world radar |
-| [`src/terminal.js`](src/terminal.js) | ANSI cell buffer, diff renderer, input |
-| [`src/config.js`](src/config.js) | remembers last server/username |
-
-Run the offline layout smoke test (no server needed) with:
-
-```sh
-node test/render-test.js
-```
 
 ## Version compatibility
 
@@ -187,10 +198,34 @@ version natively — automatically retries at its max supported version so a
 The log records the server ping, the version the client chose, and the exact
 kick/disconnect reason — check `logs/yamc.log` if a connection fails.
 
-## Notes & disclaimer
+## How it works
+
+[`mineflayer`](https://github.com/PrismarineJS/mineflayer) (PrismarineJS) handles
+the Minecraft protocol, Microsoft auth, and world/entity/chat state. Everything
+you see is rendered by a small custom terminal engine in
+[`src/terminal.js`](src/terminal.js) that keeps an in-memory cell buffer and
+emits only the cells that changed each frame — so an idle client barely touches
+the CPU.
+
+| File | Responsibility |
+|------|----------------|
+| [`src/index.js`](src/index.js) | entry point; logging setup, wires login → app |
+| [`src/login.js`](src/login.js) | rounded-border login wizard |
+| [`src/app.js`](src/app.js) | layout, panels, bot wiring, anti-AFK, movement |
+| [`src/map.js`](src/map.js) | top-down world radar |
+| [`src/terminal.js`](src/terminal.js) | ANSI cell buffer, diff renderer, input |
+| [`src/logger.js`](src/logger.js) | crash-safe file logger + console/stderr capture |
+| [`src/config.js`](src/config.js) | remembers last server / username / version |
+
+Run the offline layout smoke test (no server or TTY needed) with:
+
+```sh
+node test/render-test.js
+```
+
+## Notes &amp; disclaimer
 
 - This is a normal protocol client doing legitimate, vanilla-looking actions.
   Many servers prohibit AFK automation — **check the rules of the server you
   play on.** Use it on servers where you're allowed to, e.g. your own.
-
-MIT licensed.
+- Licensed under the [MIT License](LICENSE).
