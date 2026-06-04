@@ -1,0 +1,19 @@
+{
+  "name": "yamc",
+  "version": "1.0.0",
+  "description": "Yet Another Minecraft Client — a lightweight terminal-only Minecraft Java Edition AFK client with a polished TUI.",
+  "type": "commonjs",
+  "bin": {
+    "yamc": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mineflayer": "^4.20.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,183 @@
+# yamc — Yet Another Minecraft Client
+
+A **terminal-only Minecraft Java Edition AFK client**. No GUI, no graphics stack,
+no chunk meshing — just a lightweight headless protocol client wrapped in a
+polished TUI with rounded borders. It idles for hours on a few tens of MB of RAM
+while you keep your slot, your spot in queue, or your farm ticking.
+
+```
+╭──────────────────────────────────────────────────────────────────────────╮
+│ ▘ yamc   ● connected            play.example.net:25565            00:38:39 │
+╰──────────────────────────────────────────────────────────────────────────╯
+╭─ Players 5 ─────────╮╭─ Map  ·  loaded chunks 12 ──────────────────────────╮
+│ ▂▄▆ Notch           ││ ♣♣♣♣‖♣♣♣♣≈≈≈♣♣♣♣░░▒▒♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣  N  │
+│ ▂▄  jeb_            ││ ♣♣♣♣♣♣♣≈≈≈♣♣♣♣♣♣♣♣♣♣♣♣♣☺♣♣♣♣♣♣♣✖♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣  │
+│ ▂▄▆ SteveAFK  (you) ││ ♣♣♣♣♣♣♣♣≈≈≈♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣↑♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣♣  │
+╰─────────────────────╯│ -42 64 118  N                                       │
+╭─ Chat ──────────────╮╰─────────────────────────────────────────────────────╯
+│ <Notch> hey         │╭─ Telemetry ─────────────────────────────────────────╮
+│ <jeb_> hello there  ││ Health ♥♥♥♥♥♥♥  Pos -42 64 118  Uptime 1h02m05s      │
+│ · Anti-AFK enabled  ││ Food   ◖◖◖◖◖◖    Dim overworld   AFK    ON           │
+╰─────────────────────╯╰─────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────╮
+│ › type to chat · /cmd ▸ server · .help ▸ client                            │
+╰──────────────────────────────────────────────────────────────────────────╯
+```
+
+## Features
+
+- **Two sign-in modes**
+  - **Microsoft account** — real Xbox/Microsoft device-code login (the code +
+    link appear right in the TUI). Tokens are cached in `~/.yamc/accounts`, so
+    you only authorize once.
+  - **Offline mode** — username only, for LAN / cracked / offline-mode servers.
+- **Polished TUI**, drawn with a custom zero-dependency diff renderer:
+  - **Tablist** (left, top) — players with spaced 3-bar signal meters (colored
+    by quality) and right-aligned ping in ms.
+  - **Chat** (left, bottom) — full server chat with original colors, scrollback.
+  - **Top-down ASCII map** (focus plate) — a live radar of the loaded world:
+    terrain, water/lava, trees, structures, and entities, with the bot centered
+    and a facing arrow.
+  - **Telemetry** (bottom) — health, food, position, XP, ping, dimension,
+    in-game clock, players online, uptime, anti-AFK state, move counter.
+  - **Client** performance panel (bottom) — live resource usage: RAM (RSS),
+    JS heap, CPU %, render FPS, network down/up (KB/s), packets/sec, and event-
+    loop lag, each color-coded by health.
+  - **Move** pad (bottom-right) — a d-pad for minor manual movement; the active
+    direction lights up and a step counter tracks nudges.
+- **Manual movement** — arrow keys give a short directional nudge (step a block
+  or two) without leaving the chat input.
+- **Anti-AFK** — periodic look / swing / hop to dodge idle kicks (toggleable).
+- **Auto-reconnect** with backoff after a disconnect or kick.
+- **Light** — one runtime dependency (`mineflayer`); idles at low CPU thanks to
+  diff-based rendering and a throttled (~1 Hz) world scan.
+
+## Requirements
+
+- Node.js 18+ (developed on 22)
+- A terminal that supports truecolor + Unicode (Windows Terminal, iTerm2,
+  most modern Linux terminals)
+
+## Install & run
+
+```sh
+npm install
+npm start
+```
+
+Or, after `npm link`, just run `yamc`.
+
+You'll get the login wizard:
+
+1. **Server** — `host` or `host:port` (defaults to port 25565).
+2. **Sign-in** — `← →` to switch between Microsoft and Offline.
+3. **Username / email** — in-game name (offline) or the email used to cache your
+   Microsoft token.
+4. **Version** — leave **blank to auto-detect**, or pin a specific Minecraft
+   version (e.g. `1.21.8`). The wizard shows the maximum version this build can
+   speak and rejects anything newer. See [Version compatibility](#version-compatibility).
+
+`Enter` advances each field; the last one connects. Your last server, username
+and version are remembered in `~/.yamc/config.json`.
+
+## In-client controls
+
+| Input | Action |
+|-------|--------|
+| _type_ + `Enter` | send chat |
+| `↑ ↓ ← →` | minor movement nudge (forward / back / strafe) |
+| `/command` | send a command to the server (e.g. `/home`) |
+| `.command` | client command (see below) |
+| `PgUp` / `PgDn` | scroll chat |
+| `Esc` | clear the input line / unpin chat scroll |
+| `Ctrl+U` / `Ctrl+W` | clear line / delete word |
+| `Ctrl+L` | force redraw |
+| `Ctrl+C` | quit |
+
+### Client commands
+
+| Command | Action |
+|---------|--------|
+| `.afk` | toggle anti-AFK |
+| `.reconnect` | drop and reconnect now |
+| `.version [v\|auto]` | show, or pin a protocol version and reconnect (e.g. `.version 1.21.8`) |
+| `.say <text>` | send chat (handy if your text starts with `.` or `/`) |
+| `.log` | print the path to the current log file |
+| `.clear` | clear the chat panel |
+| `.help` | list commands |
+| `.quit` | exit |
+
+## Logging / bug reports
+
+Every run writes a detailed log to:
+
+```
+logs/yamc.log
+```
+
+(the previous run is kept as `logs/yamc.prev.log`). It records the session
+environment (Node / library versions, OS), every connection lifecycle event
+(connect, login, spawn, kick, disconnect, teardown), **all in-game chat and
+system messages** (action-bar text is de-duped to avoid flooding), errors **with
+full stack traces**, render failures, and any library warnings/deprecations —
+all of which are also kept out of the TUI so they no longer smear across the
+screen.
+
+If you hit a bug, **grab `logs/yamc.log` and send it over.** You can find its
+exact path anytime with the in-client `.log` command, and it's printed when you
+quit. Microsoft emails are masked in the log; in-game names and chat are not, so
+glance before sharing if that matters to you.
+
+## How it works
+
+`mineflayer` (PrismarineJS) handles the Minecraft protocol, Microsoft auth, and
+world/entity/chat state. Everything you see is rendered by a small custom
+terminal engine in [`src/terminal.js`](src/terminal.js) that keeps an in-memory
+cell buffer and emits only the cells that changed each frame — so an idle client
+barely touches the CPU.
+
+| File | Responsibility |
+|------|----------------|
+| [`src/index.js`](src/index.js) | entry point; wires login → app |
+| [`src/login.js`](src/login.js) | rounded-border login wizard |
+| [`src/app.js`](src/app.js) | layout, panels, bot wiring, anti-AFK |
+| [`src/map.js`](src/map.js) | top-down world radar |
+| [`src/terminal.js`](src/terminal.js) | ANSI cell buffer, diff renderer, input |
+| [`src/config.js`](src/config.js) | remembers last server/username |
+
+Run the offline layout smoke test (no server needed) with:
+
+```sh
+node test/render-test.js
+```
+
+## Version compatibility
+
+This client can only speak the Minecraft versions that the bundled
+`minecraft-protocol` supports — currently **up to 1.21.11**. If you connect to a
+server running a newer build (e.g. Minecraft's `26.x` calendar versions),
+auto-detect will fail with something like:
+
+```
+No data available for version 26.1.2
+```
+
+That means the server is newer than the client can handle. Options:
+
+- **Pin a supported version** in the login wizard's *Version* field, or in-client
+  with `.version 1.21.8`. This works when the server accepts older clients
+  (e.g. it runs **ViaVersion**/ViaBackwards).
+- **Play on a server running 1.21.11 or older.**
+- **Update the libraries** as newer-version support lands upstream:
+  ```sh
+  npm update mineflayer minecraft-protocol minecraft-data
+  ```
+  (Bleeding-edge snapshots may simply not be supported yet.)
+
+## Notes & disclaimer
+
+- This is a normal protocol client doing legitimate, vanilla-looking actions.
+  Many servers prohibit AFK automation — **check the rules of the server you
+  play on.** Use it on servers where you're allowed to, e.g. your own.
+
+MIT licensed.
