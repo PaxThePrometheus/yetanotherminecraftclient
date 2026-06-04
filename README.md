@@ -162,17 +162,30 @@ auto-detect will fail with something like:
 No data available for version 26.1.2
 ```
 
-That means the server is newer than the client can handle. Options:
+That means the server is newer than the client can handle. The client now
+**pings the server first**, logs its real version, and — if it can't speak that
+version natively — automatically retries at its max supported version so a
+**Via**-equipped server can translate. Options if it still won't connect:
 
-- **Pin a supported version** in the login wizard's *Version* field, or in-client
-  with `.version 1.21.8`. This works when the server accepts older clients
-  (e.g. it runs **ViaVersion**/ViaBackwards).
-- **Play on a server running 1.21.11 or older.**
+- **Install BOTH `ViaVersion` *and* `ViaBackwards` on the server.** This is the
+  usual gotcha: `ViaVersion` alone only lets *newer* clients join *older*
+  servers. To let an *older* client (this one) join a *newer* server you also
+  need **`ViaBackwards`** (and `ViaRewind` for 1.8-era clients). Without
+  ViaBackwards you'll get an "outdated client" kick.
+- **Check Via actually supports the server's version.** Bleeding-edge
+  snapshots (e.g. brand-new `26.x` builds) often aren't supported by Via yet —
+  check the log line `server ping` for the exact version and confirm it's on
+  Via's supported list.
+- **Pin a version** in the login wizard's *Version* field or with
+  `.version 1.21.8` to force a specific protocol.
+- **Play on a server running 1.21.11 or older** (no Via needed).
 - **Update the libraries** as newer-version support lands upstream:
   ```sh
   npm update mineflayer minecraft-protocol minecraft-data
   ```
-  (Bleeding-edge snapshots may simply not be supported yet.)
+
+The log records the server ping, the version the client chose, and the exact
+kick/disconnect reason — check `logs/yamc.log` if a connection fails.
 
 ## Notes & disclaimer
 
